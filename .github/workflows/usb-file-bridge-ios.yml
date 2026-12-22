@@ -40,7 +40,7 @@ jobs:
           set -euo pipefail
           APP="$RUNNER_TEMP/usb-file-bridge-build/UsbFileBridge.app"
           test -f "$APP/UsbFileBridge"
-          lipo -verify_arch arm64 "$APP/UsbFileBridge"
+          lipo "$APP/UsbFileBridge" -verify_arch arm64
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "com.connect.usbfilebridge"
           test "$(/usr/libexec/PlistBuddy -c 'Print :UIFileSharingEnabled' "$APP/Info.plist")" = "true"
           test "$(/usr/libexec/PlistBuddy -c 'Print :LSSupportsOpeningDocumentsInPlace' "$APP/Info.plist")" = "true"
