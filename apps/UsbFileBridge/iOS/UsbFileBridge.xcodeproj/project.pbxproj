@@ -1,0 +1,172 @@
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		100000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = 100000000000000000000006;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = 100000000000000000000002;
+			productRefGroup = 100000000000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (100000000000000000000004);
+		};
+		100000000000000000000002 /* Main group */ = {
+			isa = PBXGroup;
+			children = (
+				100000000000000000000007 /* UsbFileBridgeApp.swift */,
+				100000000000000000000008 /* ContentView.swift */,
+				100000000000000000000009 /* Info.plist */,
+				100000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		100000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (10000000000000000000000A /* UsbFileBridge.app */);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		100000000000000000000004 /* UsbFileBridge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10000000000000000000000B;
+			buildPhases = (
+				10000000000000000000000C /* Sources */,
+				10000000000000000000000D /* Frameworks */,
+				10000000000000000000000E /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = UsbFileBridge;
+			productName = UsbFileBridge;
+			productReference = 10000000000000000000000A /* UsbFileBridge.app */;
+			productType = "com.apple.product-type.application";
+		};
+		100000000000000000000005 /* Build file: UsbFileBridgeApp.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 100000000000000000000007 /* UsbFileBridgeApp.swift */;
+		};
+		100000000000000000000010 /* Build file: ContentView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 100000000000000000000008 /* ContentView.swift */;
+		};
+		100000000000000000000007 /* UsbFileBridgeApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = UsbFileBridgeApp.swift;
+			sourceTree = "<group>";
+		};
+		100000000000000000000008 /* ContentView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ContentView.swift;
+			sourceTree = "<group>";
+		};
+		100000000000000000000009 /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		10000000000000000000000A /* UsbFileBridge.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = UsbFileBridge.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		10000000000000000000000C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000005 /* Build file: UsbFileBridgeApp.swift */,
+				100000000000000000000010 /* Build file: ContentView.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10000000000000000000000D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10000000000000000000000E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		100000000000000000000006 /* Project configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				100000000000000000000014 /* Debug */,
+				100000000000000000000015 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		10000000000000000000000B /* Target configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				100000000000000000000016 /* Debug */,
+				100000000000000000000017 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		100000000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		100000000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		100000000000000000000016 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.connect.usbfilebridge;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		100000000000000000000017 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.connect.usbfilebridge;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+	};
+	rootObject = 100000000000000000000001;
+}

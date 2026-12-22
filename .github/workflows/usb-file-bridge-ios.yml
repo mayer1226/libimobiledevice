@@ -1,0 +1,59 @@
+name: Build USB File Bridge iOS
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'apps/UsbFileBridge/iOS/**'
+      - '.github/workflows/usb-file-bridge-ios.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-unsigned-ipa:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build unsigned iPhone app
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project apps/UsbFileBridge/iOS/UsbFileBridge.xcodeproj \
+            -target UsbFileBridge \
+            -configuration Release \
+            -sdk iphoneos \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/usb-file-bridge-build" \
+            build
+
+      - name: Verify and package IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/usb-file-bridge-build/UsbFileBridge.app"
+          test -f "$APP/UsbFileBridge"
+          lipo -verify_arch arm64 "$APP/UsbFileBridge"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "com.connect.usbfilebridge"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :UIFileSharingEnabled' "$APP/Info.plist")" = "true"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :LSSupportsOpeningDocumentsInPlace' "$APP/Info.plist")" = "true"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/"
+          cd "$RUNNER_TEMP/ipa"
+          zip -qry USB-File-Bridge-unsigned.ipa Payload
+          unzip -t USB-File-Bridge-unsigned.ipa
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v6
+        with:
+          name: USB-File-Bridge-unsigned
+          path: ${{ runner.temp }}/ipa/USB-File-Bridge-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
