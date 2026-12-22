@@ -318,16 +318,13 @@ idevice_error_t idevice_get_device_list_extended(idevice_info_t **devices, int *
 	int i, newcount = 0;
 
 	for (i = 0; dev_list[i].handle > 0; i++) {
-		newlist = realloc(*devices, sizeof(idevice_info_t) * (newcount+1));
-		newlist[newcount] = malloc(sizeof(struct idevice_info));
-		newlist[newcount]->udid = strdup(dev_list[i].udid);
+		enum idevice_connection_type conn_type;
+		size_t addrlen = 0;
 		if (dev_list[i].conn_type == CONNECTION_TYPE_USB) {
-			newlist[newcount]->conn_type = CONNECTION_USBMUXD;
-			newlist[newcount]->conn_data = NULL;
+			conn_type = CONNECTION_USBMUXD;
 		} else if (dev_list[i].conn_type == CONNECTION_TYPE_NETWORK) {
-			newlist[newcount]->conn_type = CONNECTION_NETWORK;
+			conn_type = CONNECTION_NETWORK;
 			struct sockaddr* saddr = (struct sockaddr*)(dev_list[i].conn_data);
-			size_t addrlen = 0;
 			switch (saddr->sa_family) {
 				case AF_INET:
 					addrlen = sizeof(struct sockaddr_in);
@@ -338,14 +335,29 @@ idevice_error_t idevice_get_device_list_extended(idevice_info_t **devices, int *
 					break;
 #endif
 				default:
+					/* skip before allocating anything so the list stays consistent */
 					debug_info("Unsupported address family 0x%02x\n", saddr->sa_family);
 					continue;
 			}
+		} else {
+			debug_info("Unsupported connection type %d\n", dev_list[i].conn_type);
+			continue;
+		}
+
+		newlist = realloc(*devices, sizeof(idevice_info_t) * (newcount+1));
+		if (!newlist) {
+			break;
+		}
+		*devices = newlist;
+		newlist[newcount] = malloc(sizeof(struct idevice_info));
+		newlist[newcount]->udid = strdup(dev_list[i].udid);
+		newlist[newcount]->conn_type = conn_type;
+		newlist[newcount]->conn_data = NULL;
+		if (addrlen > 0) {
 			newlist[newcount]->conn_data = malloc(addrlen);
 			memcpy(newlist[newcount]->conn_data, dev_list[i].conn_data, addrlen);
 		}
 		newcount++;
-		*devices = newlist;
 	}
 	usbmuxd_device_list_free(&dev_list);
 
