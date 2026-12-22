@@ -12,6 +12,8 @@ Its bundle identifier is `com.connect.usbfilebridge`; if your signing tool
 changes that identifier, the Windows client must use the installed identifier
 instead of the hardcoded original identifier.
 
-After installation, move the files to **Files > On My iPhone > USB File
-Bridge**. The Windows application also needs a compatible `afcclient.exe`
-and its runtime DLLs to transfer files via a trusted USB connection.
+After installation, launch the app once. It creates its Documents folder and a
+welcome file if needed, and shows an error if preparation fails. Move files to
+**Files > On My iPhone > USB File Bridge**. The Windows application also needs
+a compatible `afcclient.exe` and its runtime DLLs to transfer files via a
+trusted USB connection.
